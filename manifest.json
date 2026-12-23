@@ -1,9 +1,9 @@
 {
   "id": "frontyp",
   "name": "FronTyp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.5.0",
-  "description": "Google Fonts for your notes and Obsidian's interface, with offline cache and per-note overrides.",
+  "description": "Customize note and interface fonts with Google Fonts, offline caching, and per-note overrides.",
   "author": "abismalmx",
   "isDesktopOnly": false
 }

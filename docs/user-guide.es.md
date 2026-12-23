@@ -78,7 +78,7 @@ Lista de comprobación:
 5. Abre Obsidian, ve a **Ajustes → Plugins de la comunidad**, desactiva el **Modo restringido** si está activo y activa **FronTyp**.
 6. Ve a **Ajustes → FronTyp**.
 
-**Resultado esperado:** la página de ajustes de FronTyp muestra el logo, el nombre del plugin con la versión 1.0.1, la insignia del autor y las secciones **Texto de las notas**, **Tamaño de letra de las notas**, **Interfaz**, fuentes descargadas, **Fuente por nota**, **Acerca de** e **Idioma**.
+**Resultado esperado:** la página de ajustes de FronTyp muestra el logo, el nombre del plugin con la versión 1.0.2, la insignia del autor y las secciones **Texto de las notas**, **Tamaño de letra de las notas**, **Interfaz**, fuentes descargadas, **Fuente por nota**, **Acerca de** e **Idioma**.
 
 ## 5. Primer uso
 

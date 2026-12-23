@@ -1,7 +1,7 @@
 {
   "name": "frontyp",
-  "version": "1.0.1",
-  "description": "Google Fonts for Obsidian mobile and desktop: global note text, interface font, and per-note overrides with offline cache.",
+  "version": "1.0.2",
+  "description": "Google Fonts for notes and interface: global note text, interface font, and per-note overrides with offline cache.",
   "main": "main.js",
   "private": true,
   "scripts": {

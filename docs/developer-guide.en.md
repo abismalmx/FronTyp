@@ -370,8 +370,8 @@ FronTyp has no separate web preview, CLI mode or browser build. The alternatives
 
 There is no CI workflow in this repository; releases are produced locally in order:
 
-1. Update the version in **all** places: `manifest.json` (`version`), `package.json` (`version`), `package-lock.json` (root `version` and `packages[""] .version`) and add the new `versions.json` entry mapping plugin version to `minAppVersion` (currently `"1.0.1": "1.5.0"`, keeping earlier entries).
-2. Run `npm ci` and `npm run check` (lint, typecheck, 120 tests, production build).
+1. Update the version in **all** places: `manifest.json` (`version`), `package.json` (`version`), `package-lock.json` (root `version` and `packages[""] .version`) and add the new `versions.json` entry mapping plugin version to `minAppVersion` (currently `"1.0.2": "1.5.0"`, keeping earlier entries).
+2. Run `npm ci` and `npm run check` (lint, typecheck, 122 tests, production build).
 3. Verify `dist/manifest.json` and `dist/versions.json` match the intended version, and that `dist/main.js` embeds the current `src/logo.png` and current catalog.
 4. Release artifacts are the files in `dist/`: `main.js`, `manifest.json`, `styles.css` and `versions.json`. Attach them to the release or copy them into a vault at `<configDir>/plugins/frontyp/`.
 5. Note that `manifest.json` `description` is English on disk; at runtime FronTyp updates `this.manifest.description` (and the registered manifests map entry when distinct) and syncs the visible description in the community plugins settings DOM according to the active language. The localized description lives in `src/i18n.ts` `plugin.description`.
@@ -390,7 +390,7 @@ There is no CI workflow in this repository; releases are produced locally in ord
 | `tests/apply.test.ts` | Original override capture, mirror/reset with priority, global role independence, per-note composite, no leaks, note size bounds and cleanup, pop-out reset regression | happy-dom `Window` |
 | `tests/i18n.test.ts` | Dictionary key parity, non-empty values, placeholder parity, plural pairs, locale mapping, language preference vs Obsidian language, interpolation, plural selection, weight names, byte/date formatting | Pure unit tests |
 
-Totals: **7 files, 120 tests** (`npm run test`). To add a test, create or extend a file matching `tests/**/*.test.ts` using Vitest `describe`/`it`; use the `obsidian` alias mock or construct dependencies explicitly. If a new `obsidian` export is imported by production code under test, add it to `tests/mocks/obsidian.ts`.
+Totals: **8 files, 122 tests** (`npm run test`). To add a test, create or extend a file matching `tests/**/*.test.ts` using Vitest `describe`/`it`; use the `obsidian` alias mock or construct dependencies explicitly. If a new `obsidian` export is imported by production code under test, add it to `tests/mocks/obsidian.ts`.
 
 **Not covered:** real Obsidian UI rendering, mobile WebViews on physical Android/iOS devices, live Google Fonts availability, real network failures and performance on very large vaults. Manual verification in an isolated vault is required for UI changes.
 
@@ -409,7 +409,7 @@ When adding code, data, images or dependencies, update `THIRD-PARTY-NOTICES.md` 
 ## 19. Contributing
 
 1. Create a branch from the default branch and keep changes focused; do not rewrite unrelated files or commit generated `dist/` output.
-2. Run `npm run check` before opening a change; all four stages (lint, typecheck, 120 tests, production build) must pass.
+2. Run `npm run check` before opening a change; all four stages (lint, typecheck, 122 tests, production build) must pass.
 3. Behaviour changes need a regression test when the logic is testable in Vitest; UI changes should be described with the exact Obsidian steps and the expected result (see the user guide procedures).
 4. Keep English and Spanish dictionaries in `src/i18n.ts` in parity (keys, placeholders and plural pairs are tested) and update both README/guide languages when a user-facing claim changes.
 5. Never commit credentials, API keys, tokens, private keys, keystores, `.env` files, personal vault paths or local machine configuration. Do not add telemetry or new network endpoints without documenting them in the security and integrations sections.
