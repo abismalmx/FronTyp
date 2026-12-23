@@ -1,4 +1,4 @@
-import { MarkdownView, Notice, Plugin, debounce, getLanguage } from "obsidian";
+import { MarkdownView, Notice, Plugin, debounce } from "obsidian";
 import type { Debouncer, TFile } from "obsidian";
 import { CatalogService } from "./catalog";
 import { CacheService } from "./cache";
@@ -59,7 +59,7 @@ export default class FronTypPlugin extends Plugin implements PluginContext {
 
   override async onload(): Promise<void> {
     this.settings = validateSettings(await this.loadData());
-    setLocale(detectLocale(this.settings.language, getLanguage()));
+    setLocale(detectLocale(this.settings.language));
     this.applyLocalizedManifest();
     this.manifestObserver = new MutationObserver(() => this.scheduleManifestSync());
     this.manifestObserver.observe(document.body, { childList: true, subtree: true });
@@ -172,7 +172,7 @@ export default class FronTypPlugin extends Plugin implements PluginContext {
 
   async setLanguage(language: LanguagePreference): Promise<void> {
     this.settings.language = validateLanguage(language);
-    setLocale(detectLocale(this.settings.language, getLanguage()));
+    setLocale(detectLocale(this.settings.language));
     this.applyLocalizedManifest();
     await this.saveSettings();
     this.refreshSettings();

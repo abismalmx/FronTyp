@@ -119,14 +119,18 @@ export class CacheService {
       for (const path of written) {
         try {
           await this.adapter.remove(path);
-        } catch {}
+        } catch {
+          // Keep the original write error; rollback is best effort.
+        }
       }
       try {
         const listing = await this.adapter.list(dir);
         for (const file of listing.files) {
           if (file.endsWith(".tmp")) await this.adapter.remove(file);
         }
-      } catch {}
+      } catch {
+        // Keep the original write error if temporary-file cleanup also fails.
+      }
       if (error instanceof FontError) throw error;
       throw new FontError("write-failed", record.id);
     }
@@ -143,10 +147,14 @@ export class CacheService {
         if (!keep.has(file)) {
           try {
             await this.adapter.remove(file);
-          } catch {}
+          } catch {
+            // An undeletable orphan should not prevent other files from being pruned.
+          }
         }
       }
-    } catch {}
+    } catch {
+      // Pruning is best effort; the saved manifest remains usable.
+    }
   }
 
   async delete(id: string): Promise<void> {
@@ -165,7 +173,9 @@ export class CacheService {
         const stat = await this.adapter.stat(file);
         if (stat && stat.type === "file") total += stat.size;
       }
-    } catch {}
+    } catch {
+      // Size reporting is best effort; treat unreadable cache data as zero bytes.
+    }
     return total;
   }
 
