@@ -143,7 +143,7 @@ Pull the new source, rerun `npm ci && npm run check`, and replace the same three
 | `npm run build` | Type-check with `tsc --noEmit` and write the production bundle to `dist/` |
 | `npm run lint` | Run ESLint over the project |
 | `npm run typecheck` | Run `tsc --noEmit` |
-| `npm run test` | Run the Vitest suite (7 files, 120 tests) |
+| `npm run test` | Run the Vitest suite (8 files, 122 tests) |
 | `npm run check` | Run lint, typecheck, tests and production build in order |
 | `npm run catalog` | Regenerate `src/catalog.json` from the Fontsource API (network required) |
 
@@ -163,8 +163,8 @@ The build uses esbuild with `.png` files inlined as data URLs, so the logo in th
 
 ## Status and known limits
 
-- **Version:** 1.0.1 (`manifest.json`, `package.json`, `versions.json`).
-- **Automated checks:** lint, strict typecheck, 120 Vitest tests and production build pass.
+- **Version:** 1.0.2 (`manifest.json`, `package.json`, `versions.json`).
+- **Automated checks:** lint, strict typecheck, 122 Vitest tests and production build pass.
 - **Desktop:** smoke-tested in an isolated vault.
 - **Mobile (real Android/iOS device):** pending owner verification; desktop emulation is not a substitute.
 - Only families with Latin or Latin Extended subsets are in the catalog; other scripts are not supported in this version.
@@ -183,6 +183,11 @@ The build uses esbuild with `.png` files inlined as data URLs, so the logo in th
 | Third-party notices | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | — |
 | License | [LICENSE](LICENSE) | — |
 | Required notice | [NOTICE](NOTICE) | — |
+
+## Contributors
+
+- **abismalmx** — author and maintainer.
+- **Renovate Bot** ([`renovate[bot]`](https://github.com/apps/renovate)) — automated dependency update and security patch pull requests.
 
 ## License
 

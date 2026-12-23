@@ -143,7 +143,7 @@ Obtén el código nuevo, vuelve a ejecutar `npm ci && npm run check` y reemplaza
 | `npm run build` | Comprueba tipos con `tsc --noEmit` y escribe el paquete de producción en `dist/` |
 | `npm run lint` | Ejecuta ESLint en todo el proyecto |
 | `npm run typecheck` | Ejecuta `tsc --noEmit` |
-| `npm run test` | Ejecuta la suite de Vitest (7 archivos, 120 pruebas) |
+| `npm run test` | Ejecuta la suite de Vitest (8 archivos, 122 pruebas) |
 | `npm run check` | Ejecuta lint, typecheck, pruebas y compilación de producción en orden |
 | `npm run catalog` | Regenera `src/catalog.json` desde la API de Fontsource (requiere red) |
 
@@ -163,8 +163,8 @@ La compilación usa esbuild con archivos `.png` incrustados como data URLs, así
 
 ## Estado y límites conocidos
 
-- **Versión:** 1.0.1 (`manifest.json`, `package.json`, `versions.json`).
-- **Comprobaciones automáticas:** lint, typecheck estricto, 120 pruebas de Vitest y compilación de producción pasan.
+- **Versión:** 1.0.2 (`manifest.json`, `package.json`, `versions.json`).
+- **Comprobaciones automáticas:** lint, typecheck estricto, 122 pruebas de Vitest y compilación de producción pasan.
 - **Escritorio:** probado de forma básica en una bóveda aislada.
 - **Móvil (dispositivo Android/iOS real):** pendiente de verificación por el propietario; la emulación de escritorio no es un sustituto.
 - Solo están en el catálogo las familias con subconjuntos Latin o Latin Extended; otros alfabetos no se soportan en esta versión.
@@ -183,6 +183,11 @@ La compilación usa esbuild con archivos `.png` incrustados como data URLs, así
 | Avisos de terceros | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | — |
 | Licencia | [LICENSE](LICENSE) | — |
 | Aviso requerido | [NOTICE](NOTICE) | — |
+
+## Contribuidores
+
+- **abismalmx** — autor y mantenedor.
+- **Renovate Bot** ([`renovate[bot]`](https://github.com/apps/renovate)) — pull requests automáticos de actualización de dependencias y parches de seguridad.
 
 ## Licencia
 
