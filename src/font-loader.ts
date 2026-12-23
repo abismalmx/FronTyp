@@ -75,7 +75,9 @@ export class FontLoader {
       for (const face of faces) {
         try {
           doc.fonts.delete(face);
-        } catch {}
+        } catch {
+          // The face may already be absent from this document.
+        }
       }
       fonts.delete(id);
     }

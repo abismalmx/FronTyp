@@ -203,9 +203,11 @@ export class CatalogPickerModal extends Modal {
   }
 
   private stylePreview(element: HTMLElement, preview: PreviewFace): void {
-    element.style.fontFamily = cssQuote(preview.family);
-    element.style.fontStyle = preview.style;
-    element.style.fontWeight = "400";
+    element.setCssStyles({
+      fontFamily: cssQuote(preview.family),
+      fontStyle: preview.style,
+      fontWeight: "400",
+    });
   }
 
   private showStyles(font: CatalogFont): void {
@@ -318,7 +320,7 @@ export class CatalogPickerModal extends Modal {
     this.downloadButton.setText(t("action.download"));
     if (this.hintEl) {
       this.hintEl.setText(count === 0 ? t("styles.noneSelected") : t("notice.busy"));
-      this.hintEl.style.display = count === 0 || this.ctx.isDownloading() ? "" : "none";
+      this.hintEl.toggle(count === 0 || this.ctx.isDownloading());
     }
   }
 }
@@ -357,7 +359,7 @@ export class DownloadProgressModal extends Modal {
     if (!this.countEl || !this.fillEl || !this.barEl) return;
     this.countEl.setText(t("progress.count", { done, total }));
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-    this.fillEl.style.width = `${pct}%`;
+    this.fillEl.setCssStyles({ width: `${pct}%` });
     this.barEl.setAttribute("aria-valuenow", String(pct));
   }
 

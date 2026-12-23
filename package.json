@@ -1,6 +1,6 @@
 {
   "name": "frontyp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Google Fonts for notes and interface: global note text, interface font, and per-note overrides with offline cache.",
   "main": "main.js",
   "private": true,

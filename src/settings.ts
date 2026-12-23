@@ -58,10 +58,10 @@ export class FronTypSettingTab extends PluginSettingTab {
       attr: { src: logoUrl, alt: "" },
     });
     const body = hero.createDiv({ cls: "frontyp-hero-body" });
-    body.createEl("h2", {
-      cls: "frontyp-hero-title",
-      text: this.plugin.manifest.name,
-    });
+    new Setting(body)
+      .setName(this.plugin.manifest.name)
+      .setHeading()
+      .setClass("frontyp-hero-title");
     body.createDiv({
       cls: "frontyp-hero-desc",
       text: t("plugin.description"),
@@ -89,7 +89,7 @@ export class FronTypSettingTab extends PluginSettingTab {
         text: t(role === "text" ? "sample.text" : "sample.interface"),
       });
       if (this.ctx.loader.isLoaded(record.id)) {
-        specimen.style.fontFamily = cssQuote(record.family);
+        specimen.setCssStyles({ fontFamily: cssQuote(record.family) });
       }
     } else if (id) {
       setting.descEl.createDiv({ cls: "frontyp-missing", text: t("role.missing") });
@@ -199,7 +199,7 @@ export class FronTypSettingTab extends PluginSettingTab {
     const head = row.createDiv({ cls: "frontyp-font-head" });
     const name = head.createSpan({ cls: "frontyp-font-name", text: record.family });
     if (this.ctx.loader.isLoaded(record.id)) {
-      name.style.fontFamily = cssQuote(record.family);
+      name.setCssStyles({ fontFamily: cssQuote(record.family) });
     }
     head.createSpan({ cls: "frontyp-badge", text: t(`category.${record.category}` as TKey) });
     if (this.ctx.settings.textFontId === record.id || this.ctx.settings.interfaceFontId === record.id) {
