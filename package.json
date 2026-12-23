@@ -1,0 +1,35 @@
+{
+  "name": "frontyp",
+  "version": "1.0.1",
+  "description": "Google Fonts for Obsidian mobile and desktop: global note text, interface font, and per-note overrides with offline cache.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "catalog": "node scripts/build-catalog.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "fonts",
+    "google-fonts",
+    "mobile"
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "happy-dom": "^21.0.4",
+    "obsidian": "^1.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
