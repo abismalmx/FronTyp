@@ -58,6 +58,7 @@ github/
 ├── vitest.config.mts          Patrón de pruebas y alias del mock de obsidian
 ├── styles.css                 Estilos del plugin basados en variables CSS de Obsidian
 ├── logo.png                   Logo fuente del plugin
+├── dist/                      Salida lista para instalar (main.js, manifest.json, styles.css, versions.json)
 ├── scripts/
 │   └── build-catalog.mjs      Regenera src/catalog.json desde Fontsource (solo compilación)
 ├── src/
@@ -375,7 +376,7 @@ No hay flujo de CI en este repositorio; las publicaciones se producen localmente
 4. Los artefactos de publicación son los archivos de `dist/`: `main.js`, `manifest.json`, `styles.css` y `versions.json`. Adjúntalos a la release o cópialos a una bóveda en `<configDir>/plugins/frontyp/`.
 5. Ten en cuenta que la `description` de `manifest.json` está en inglés en disco; en ejecución FronTyp actualiza `this.manifest.description` (y la entrada del mapa de manifiestos registrados si es distinta) y sincroniza la descripción visible en el DOM de ajustes de plugins de la comunidad según el idioma activo. La descripción localizada vive en `src/i18n.ts` `plugin.description`.
 
-`.gitignore` excluye `dist/`, `node_modules/`, coverage, logs, `.env*`, carpetas de editor y artefactos de herramientas. No subas salidas generadas salvo que un proceso de publicación lo exija explícitamente.
+`.gitignore` excluye `node_modules/`, coverage, logs, `.env*`, carpetas de editor y artefactos de herramientas. `dist/` se versiona a propósito para que el repositorio incluya artefactos listos para instalar; vuelve a ejecutar `npm run build` y confirma los archivos actualizados de `dist/` cada vez que cambie el código.
 
 ## 17. Pruebas
 

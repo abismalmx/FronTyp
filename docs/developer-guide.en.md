@@ -58,6 +58,7 @@ github/
 ├── vitest.config.mts          Test include pattern and obsidian mock alias
 ├── styles.css                 Plugin styles built on Obsidian CSS variables
 ├── logo.png                   Source plugin logo
+├── dist/                      Ready-to-install build output (main.js, manifest.json, styles.css, versions.json)
 ├── scripts/
 │   └── build-catalog.mjs      Regenerates src/catalog.json from Fontsource (build-time only)
 ├── src/
@@ -375,7 +376,7 @@ There is no CI workflow in this repository; releases are produced locally in ord
 4. Release artifacts are the files in `dist/`: `main.js`, `manifest.json`, `styles.css` and `versions.json`. Attach them to the release or copy them into a vault at `<configDir>/plugins/frontyp/`.
 5. Note that `manifest.json` `description` is English on disk; at runtime FronTyp updates `this.manifest.description` (and the registered manifests map entry when distinct) and syncs the visible description in the community plugins settings DOM according to the active language. The localized description lives in `src/i18n.ts` `plugin.description`.
 
-`.gitignore` excludes `dist/`, `node_modules/`, coverage, logs, `.env*`, editor folders and tooling artifacts. Do not commit generated output unless a release process explicitly requires it.
+`.gitignore` excludes `node_modules/`, coverage, logs, `.env*`, editor folders and tooling artifacts. `dist/` is tracked on purpose so the repository ships ready-to-install artifacts; rerun `npm run build` and commit the updated `dist/` files whenever the source changes.
 
 ## 17. Tests
 

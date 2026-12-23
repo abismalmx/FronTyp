@@ -112,9 +112,9 @@ The plugin runs in Obsidian's plugin sandbox: no Node.js, no Electron APIs, no r
 
 ## Install
 
-### Prebuilt packages
+### Prebuilt files
 
-No prebuilt package is published in this repository yet. Build the plugin from source with the steps below.
+Ready-to-install plugin files are in [`dist/`](dist/): `main.js`, `manifest.json`, `styles.css` and `versions.json`. Copy `main.js`, `manifest.json` and `styles.css` into `<your vault>/.obsidian/plugins/frontyp/`, then enable the plugin in Obsidian. If you change the source, rebuild these files with `npm run build`.
 
 ### From source
 

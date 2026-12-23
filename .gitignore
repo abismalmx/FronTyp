@@ -1,8 +1,7 @@
 # Dependencies
 node_modules/
 
-# Build output (regenerate with npm run build)
-dist/
+# Test and coverage output
 coverage/
 
 # Local environment and editor files

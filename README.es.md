@@ -112,9 +112,9 @@ El plugin se ejecuta en el entorno de plugins de Obsidian: sin Node.js, sin APIs
 
 ## Instalación
 
-### Paquetes precompilados
+### Archivos precompilados
 
-Todavía no hay un paquete precompilado publicado en este repositorio. Compila el plugin desde el código con los pasos siguientes.
+Los archivos listos para instalar están en [`dist/`](dist/): `main.js`, `manifest.json`, `styles.css` y `versions.json`. Copia `main.js`, `manifest.json` y `styles.css` en `<tu bóveda>/.obsidian/plugins/frontyp/` y activa el plugin en Obsidian. Si cambias el código, vuelve a generar estos archivos con `npm run build`.
 
 ### Desde el código
 
