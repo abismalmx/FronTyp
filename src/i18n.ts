@@ -90,7 +90,7 @@ const en = {
   "command.assign": "Assign font to current note",
   "command.remove": "Remove font from current note",
 
-  "plugin.description": "Google Fonts for your notes and Obsidian's interface, with offline cache and per-note overrides.",
+  "plugin.description": "Customize note and interface fonts with Google Fonts, offline caching, and per-note overrides.",
   "plugin.by": "Created by {author}",
   "about.version": "Version {version}",
   "about.catalog": "Catalog: {count} families · updated {date}",
@@ -277,7 +277,7 @@ const es: Record<TKey, string> = {
   "command.assign": "Asignar fuente a la nota actual",
   "command.remove": "Quitar fuente de la nota actual",
 
-  "plugin.description": "Fuentes de Google Fonts para tus notas y la interfaz de Obsidian, con caché sin conexión y excepciones por nota.",
+  "plugin.description": "Fuentes de Google Fonts para tus notas y la interfaz, con caché sin conexión y excepciones por nota.",
   "plugin.by": "Creado por {author}",
   "about.version": "Versión {version}",
   "about.catalog": "Catálogo: {count} familias · actualizado el {date}",

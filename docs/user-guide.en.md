@@ -78,7 +78,7 @@ Checklist:
 5. Open Obsidian, go to **Settings → Community plugins**, turn off **Restricted mode** if it is on, and enable **FronTyp**.
 6. Go to **Settings → FronTyp**.
 
-**Expected result:** the FronTyp settings page shows the logo, the plugin name with version 1.0.1, the author badge, and sections for **Note text**, **Note font size**, **Interface**, downloaded fonts, **Per-note font**, **About** and **Language**.
+**Expected result:** the FronTyp settings page shows the logo, the plugin name with version 1.0.2, the author badge, and sections for **Note text**, **Note font size**, **Interface**, downloaded fonts, **Per-note font**, **About** and **Language**.
 
 ## 5. First run
 

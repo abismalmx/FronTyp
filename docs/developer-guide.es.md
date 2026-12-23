@@ -370,8 +370,8 @@ FronTyp no tiene vista previa web, modo CLI ni compilación para navegador. Las 
 
 No hay flujo de CI en este repositorio; las publicaciones se producen localmente en este orden:
 
-1. Actualiza la versión en **todos** los sitios: `manifest.json` (`version`), `package.json` (`version`), `package-lock.json` (`version` raíz y `packages[""] .version`) y añade la nueva entrada en `versions.json` que mapea la versión del plugin a `minAppVersion` (actualmente `"1.0.1": "1.5.0"`, conservando entradas anteriores).
-2. Ejecuta `npm ci` y `npm run check` (lint, typecheck, 120 pruebas, compilación de producción).
+1. Actualiza la versión en **todos** los sitios: `manifest.json` (`version`), `package.json` (`version`), `package-lock.json` (`version` raíz y `packages[""] .version`) y añade la nueva entrada en `versions.json` que mapea la versión del plugin a `minAppVersion` (actualmente `"1.0.2": "1.5.0"`, conservando entradas anteriores).
+2. Ejecuta `npm ci` y `npm run check` (lint, typecheck, 122 pruebas, compilación de producción).
 3. Verifica que `dist/manifest.json` y `dist/versions.json` coincidan con la versión prevista y que `dist/main.js` incruste el `src/logo.png` y el catálogo actuales.
 4. Los artefactos de publicación son los archivos de `dist/`: `main.js`, `manifest.json`, `styles.css` y `versions.json`. Adjúntalos a la release o cópialos a una bóveda en `<configDir>/plugins/frontyp/`.
 5. Ten en cuenta que la `description` de `manifest.json` está en inglés en disco; en ejecución FronTyp actualiza `this.manifest.description` (y la entrada del mapa de manifiestos registrados si es distinta) y sincroniza la descripción visible en el DOM de ajustes de plugins de la comunidad según el idioma activo. La descripción localizada vive en `src/i18n.ts` `plugin.description`.
@@ -390,7 +390,7 @@ No hay flujo de CI en este repositorio; las publicaciones se producen localmente
 | `tests/apply.test.ts` | Captura de sobrescrituras originales, replicación/restablecimiento con prioridad, independencia de roles globales, compuesto por nota, sin fugas, límites y limpieza de tamaño de nota, regresión de restablecimiento en ventana emergente | `Window` de happy-dom |
 | `tests/i18n.test.ts` | Paridad de claves, valores no vacíos, paridad de marcadores, pares plurales, mapeo de idioma, preferencia de idioma frente al de Obsidian, interpolación, selección de plural, nombres de peso, formato de bytes/fecha | Pruebas unitarias puras |
 
-Totales: **7 archivos, 120 pruebas** (`npm run test`). Para añadir una prueba, crea o amplía un archivo que coincida con `tests/**/*.test.ts` usando `describe`/`it` de Vitest; usa el mock aliasado de `obsidian` o construye dependencias explícitamente. Si el código bajo prueba importa una nueva exportación de `obsidian`, añádela a `tests/mocks/obsidian.ts`.
+Totales: **8 archivos, 122 pruebas** (`npm run test`). Para añadir una prueba, crea o amplía un archivo que coincida con `tests/**/*.test.ts` usando `describe`/`it` de Vitest; usa el mock aliasado de `obsidian` o construye dependencias explícitamente. Si el código bajo prueba importa una nueva exportación de `obsidian`, añádela a `tests/mocks/obsidian.ts`.
 
 **No cubierto:** renderizado real de la interfaz de Obsidian, WebViews móviles en dispositivos Android/iOS físicos, disponibilidad real de Google Fonts, fallos reales de red y rendimiento en bóvedas muy grandes. Los cambios de interfaz requieren verificación manual en una bóveda aislada.
 
@@ -409,7 +409,7 @@ Al añadir código, datos, imágenes o dependencias, actualiza `THIRD-PARTY-NOTI
 ## 19. Contribuir
 
 1. Crea una rama desde la rama predeterminada y mantén los cambios enfocados; no reescribas archivos no relacionados ni subas la salida generada `dist/`.
-2. Ejecuta `npm run check` antes de abrir un cambio; las cuatro etapas (lint, typecheck, 120 pruebas, compilación de producción) deben pasar.
+2. Ejecuta `npm run check` antes de abrir un cambio; las cuatro etapas (lint, typecheck, 122 pruebas, compilación de producción) deben pasar.
 3. Los cambios de comportamiento necesitan una prueba de regresión cuando la lógica sea comprobable en Vitest; los cambios de interfaz deben describirse con los pasos exactos de Obsidian y el resultado esperado (consulta los procedimientos de la guía de usuario).
 4. Mantén los diccionarios inglés y español de `src/i18n.ts` en paridad (claves, marcadores y pares plurales se prueban) y actualiza ambos idiomas del README/guías cuando cambie una afirmación visible.
 5. Nunca subas credenciales, claves de API, tokens, claves privadas, almacenes de claves, archivos `.env`, rutas personales de bóveda ni configuración local de la máquina. No añadas telemetría ni nuevos endpoints de red sin documentarlos en las secciones de seguridad e integraciones.
